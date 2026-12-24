@@ -1,0 +1,92 @@
+configuration {
+    modes: [ "drun", "window", "run" ];
+    show-icons: true;
+    display-drun: "Search";
+    display-window: "Windows";
+    display-run: "Run";
+    drun-display-format: "{name}";
+    matching: "fuzzy";
+    tokenize: true;
+    font: "SUSE 14";
+}
+
+* {
+    bg-main:       #000000aa;
+    bg-elevated:   #1f2129;
+    bg-selected:   #2a2d3a;
+    border-subtle: #ffffff;
+    border-accent: #ffffff;
+    fg-primary:    #ffffff;
+    fg-secondary:  #fdfdfd;
+    accent:        #ffffff;
+
+    background-color: @bg-main;
+    text-color:       @fg-primary;
+}
+
+window {
+    width:            640px;
+    location:         center;
+    anchor:           center;
+    background-color: @bg-main;
+    border:           1px solid;
+    border-color:     @border-subtle;
+    border-radius:    8px;
+    padding:          0px;
+}
+
+mainbox {
+    spacing:  0px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding:          14px 18px;
+    spacing:          10px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+listview {
+    lines:         5;
+    columns:       1;
+    fixed-height:  false;
+    dynamic:       true;
+    padding:       8px;
+    spacing:       4px;
+    scrollbar:     false;
+}
+
+element {
+    padding:          9px 12px;
+    spacing:          12px;
+    border-radius:    8px;
+    background-color: transparent;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg-primary;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @bg-selected;
+    text-color:       @fg-primary;
+    border:           1px solid;
+    border-color:     @border-accent;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    highlight:      bold; 
+}
+

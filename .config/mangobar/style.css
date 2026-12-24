@@ -1,0 +1,22 @@
+@define-color color-bg #000000aa;
+
+* {
+  font-family: "Maple Mono NF CN";
+  font-size: 14px;
+  font-weight: bold;
+}
+
+* {
+  color: #ffffff;
+  background-color: @color-bg;
+  padding: 10px;
+  border-radius: 0px
+}
+
+#bar {
+  background-color: @color-bg;
+}
+
+#tags.active {
+  background-color: #fefefeaa;
+}
