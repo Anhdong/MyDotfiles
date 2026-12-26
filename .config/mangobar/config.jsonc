@@ -56,8 +56,8 @@
       "format-alt": "ㅇㅅㅇ"
     },
     "custom/power": {
-        "format": "",
-        "on-click": "rofi -show mainmenu -config ~/.config/rofi/config-mainmenu.rasi ",
+        "format": "󰣇",
+        "on-click": "rofi -show",
         "on-click-right": "foot -F lavat"
     }
 }

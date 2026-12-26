@@ -1,0 +1,8 @@
+font=SUSE Medium 12
+background-color=#000000AA
+text-color=#FFFFFF
+border-size=0
+border-radius=6
+padding=12
+margin=12
+default-timeout=5000

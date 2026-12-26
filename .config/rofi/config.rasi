@@ -1,92 +1,74 @@
 configuration {
     modes: [ "drun", "window", "run" ];
     show-icons: true;
-    display-drun: "Search";
-    display-window: "Windows";
-    display-run: "Run";
     drun-display-format: "{name}";
     matching: "fuzzy";
     tokenize: true;
     font: "SUSE 14";
 }
 
-* {
-    bg-main:       #000000aa;
-    bg-elevated:   #1f2129;
-    bg-selected:   #2a2d3a;
-    border-subtle: #ffffff;
-    border-accent: #ffffff;
-    fg-primary:    #ffffff;
-    fg-secondary:  #fdfdfd;
-    accent:        #ffffff;
+/* Drop rofi's default theme so none of its borders or colors show through */
+@theme "/dev/null"
 
-    background-color: @bg-main;
-    text-color:       @fg-primary;
+* {
+    bg:          #00000088;   /* window: black, 60% opacity */
+    bg-selected: #ffffff33;   /* extra black layer on the selected row */
+    fg:          #ffffff;
+    fg-dim:      #ffffff66;
+
+    background-color: transparent;
+    text-color:       @fg;
+    border:           0px;
 }
 
 window {
-    width:            640px;
+    width:            600px;
     location:         center;
     anchor:           center;
-    background-color: @bg-main;
-    border:           1px solid;
-    border-color:     @border-subtle;
+    background-color: @bg;
     border-radius:    8px;
-    padding:          0px;
 }
 
 mainbox {
-    spacing:  0px;
     children: [ inputbar, listview ];
 }
 
 inputbar {
-    padding:          14px 18px;
-    spacing:          10px;
-    children:         [ prompt, entry ];
+    children: [ entry ];
+    padding:  16px 20px 8px;
 }
 
-prompt {
-    text-color: @accent;
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @fg-dim;
 }
 
 listview {
-    lines:         5;
-    columns:       1;
-    fixed-height:  false;
-    dynamic:       true;
-    padding:       8px;
-    spacing:       4px;
-    scrollbar:     false;
+    lines:        5;
+    columns:      1;
+    fixed-height: false;
+    dynamic:      true;
+    scrollbar:    false;
+    padding:      8px;
+    spacing:      2px;
 }
 
 element {
-    padding:          9px 12px;
-    spacing:          12px;
-    border-radius:    8px;
-    background-color: transparent;
+    padding:       8px 12px;
+    spacing:       12px;
+    border-radius: 6px;
 }
 
-element normal.normal,
-element alternate.normal {
-    background-color: transparent;
-    text-color:       @fg-primary;
-}
-
-element selected.normal,
-element selected.active {
+element selected {
     background-color: @bg-selected;
-    text-color:       @fg-primary;
-    border:           1px solid;
-    border-color:     @border-accent;
 }
 
 element-icon {
-    size: 24px;
+    size: 22px;
 }
 
 element-text {
     vertical-align: 0.5;
-    highlight:      bold; 
+    text-color:     inherit;
+    highlight:      bold;
 }
-
