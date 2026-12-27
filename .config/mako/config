@@ -1,8 +1,25 @@
 font=SUSE Medium 12
-background-color=#000000AA
+background-color=#1e1e1e99
 text-color=#FFFFFF
 border-size=0
 border-radius=6
 padding=12
 margin=12
+outer-margin=0,0,60,0
 default-timeout=5000
+
+[app-name=osd]
+anchor=bottom-center
+margin=0
+
+width=250
+height=44
+padding=10,20
+border-size=0
+border-radius=22
+
+text-alignment=left
+
+background-color=#1e1e1e99
+progress-color=over #ffffff99
+text-color=#FFFFFF99

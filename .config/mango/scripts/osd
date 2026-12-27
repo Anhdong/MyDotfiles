@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Usage: osd.sh brightness up|down
+#        osd.sh volume     up|down|toggle-mute
+#        osd.sh mic        toggle-mute
+set -euo pipefail
+export LC_ALL=C.UTF-8   # needed for the \U escapes below
+
+STEP=5          # percent per key press
+GAP="    "        # space between icon and text
+TIMEOUT=1500    # notification lifetime in ms
+SINK="@DEFAULT_AUDIO_SINK@"
+SOURCE="@DEFAULT_AUDIO_SOURCE@"
+
+# Nerd Font (Material Design) glyphs
+ICON_BRIGHTNESS=$'\U000F00E0'
+ICON_VOLUME=$'\U000F057E'
+ICON_VOLUME_MUTED=$'\U000F0581'
+ICON_MIC=$'\U000F036C'
+ICON_MIC_MUTED=$'\U000F036D'
+
+usage() {
+    echo "Usage: ${0##*/} brightness up|down | volume up|down|toggle-mute | mic toggle-mute" >&2
+    exit 1
+}
+
+# notify <source> <text> [percent]
+# All sources share one channel, so only one OSD is ever on screen.
+notify() {
+    local args=(-a osd -u low -t "$TIMEOUT"
+                -h "string:x-canonical-private-synchronous:osd")
+    [[ -n ${3:-} ]] && args+=(-h "int:value:$3")   # mako progress bar
+    notify-send "${args[@]}" "$2"
+}
+
+# show_audio <source> <device> <icon> <muted-icon>
+show_audio() {
+    local out percent
+    out=$(wpctl get-volume "$2")    # "Volume: 0.45 [MUTED]"
+    if [[ $out == *"[MUTED]"* ]]; then
+        notify "$1" "$4${GAP}muted"
+    else
+        percent=$(awk '{printf "%.0f", $2 * 100}' <<< "$out")
+        notify "$1" "$3$GAP$percent%" "$percent"
+    fi
+}
+
+brightness() {
+    case $1 in
+        up)   brightnessctl -q -c backlight set "$STEP%+" ;;
+        down) brightnessctl -q -c backlight --min-value=1 set "$STEP%-" ;;
+        *)    usage ;;
+    esac
+    local percent
+    percent=$(brightnessctl -m -c backlight | awk -F, 'NR==1 {sub(/%/, "", $4); print $4}')
+    notify brightness "$ICON_BRIGHTNESS$GAP$percent%" "$percent"
+}
+
+volume() {
+    case $1 in
+        up)          wpctl set-mute "$SINK" 0
+                     wpctl set-volume -l 1.0 "$SINK" "$STEP%+" ;;
+        down)        wpctl set-mute "$SINK" 0
+                     wpctl set-volume "$SINK" "$STEP%-" ;;
+        toggle-mute) wpctl set-mute "$SINK" toggle ;;
+        *)           usage ;;
+    esac
+    show_audio volume "$SINK" "$ICON_VOLUME" "$ICON_VOLUME_MUTED"
+}
+
+mic() {
+    [[ $1 == toggle-mute ]] || usage
+    wpctl set-mute "$SOURCE" toggle
+    show_audio mic "$SOURCE" "$ICON_MIC" "$ICON_MIC_MUTED"
+}
+
+[[ $# -eq 2 ]] || usage
+case $1 in
+    brightness|volume|mic) "$1" "$2" ;;
+    *) usage ;;
+esac
