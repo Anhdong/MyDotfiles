@@ -1,20 +1,18 @@
-@define-color color-bg #000000aa;
-
 * {
-  font-family: "Maple Mono NF CN";
+  font-family: "SUSE";
   font-size: 14px;
   font-weight: bold;
 }
 
 * {
   color: #ffffff;
-  background-color: @color-bg;
+  background-color: #00000099;
   padding: 10px;
   border-radius: 0px
 }
 
-#bar {
-  background-color: @color-bg;
+#clock {
+    background-color: #00000000;
 }
 
 #tags.active {

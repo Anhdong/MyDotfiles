@@ -10,11 +10,11 @@
   "miasma.nvim": { "branch": "main", "commit": "627f2e1cac91de0d1d4dd7472b506a30f41b2b7d" },
   "nvim-autopairs": { "branch": "master", "commit": "f44225babc62e66ab77e4a9ab3af5223cbe518e4" },
   "nvim-highlight-colors": { "branch": "main", "commit": "e4c7af0211866162d999ce0bdd6a029302e19139" },
-  "nvim-lspconfig": { "branch": "master", "commit": "f8af3741eff36b4034edcf7f624e461ce3e0d055" },
-  "nvim-treesitter": { "branch": "main", "commit": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49" },
-  "nvim-web-devicons": { "branch": "master", "commit": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b" },
+  "nvim-lspconfig": { "branch": "master", "commit": "d74c816c4917a3b752adb68b24f82c3900088705" },
+  "nvim-treesitter": { "branch": "main", "commit": "46378f2964dad5cbbfb2f35a6035561f782f4e30" },
+  "nvim-web-devicons": { "branch": "master", "commit": "567ab1b3bf6c4ee39ed80e3ef0bf2514df0923f3" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
   "telescope.nvim": { "branch": "master", "commit": "d90956833d7c27e73c621a61f20b29fdb7122709" },
   "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
-  "yazi.nvim": { "branch": "main", "commit": "9bebd185b92e9be9002c5205b01083e9faeb4c19" }
+  "yazi.nvim": { "branch": "main", "commit": "b6a00995e708ce2eb3c4369887093d12f9481735" }
 }
