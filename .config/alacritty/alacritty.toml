@@ -1,7 +1,13 @@
+#Import miasma color theme
+[general]
+import = [
+  "~/.config/alacritty/miasma.toml",
+]
+
 [window]
 opacity = 0.8
 padding = { x = 16, y = 16 }
 
 [colors.primary]
-background = "#000000"
+#background = "#000000"
 
