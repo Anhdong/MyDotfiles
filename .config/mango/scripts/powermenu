@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/powermenu.rasi"
+
+lock="󰌾"
+suspend="󰤄"
+poweroff="󰐥"
+restart="󰜉"
+logout="󰍃"
+
+chosen=$(printf '%s\n' "$lock" "$suspend" "$poweroff" "$restart" "$logout" |
+    rofi -dmenu -theme "$theme" -no-custom -no-show-icons \
+        -kb-move-char-back "Control+b" -kb-move-char-forward "Control+f" \
+        -kb-row-left "Left" -kb-row-right "Right" \
+        -hover-select -me-select-entry "" -me-accept-entry "MousePrimary")
+
+case "$chosen" in
+    "$lock")     hyprlock;;
+    "$suspend")  systemctl suspend ;;
+    "$poweroff") systemctl poweroff ;;
+    "$restart")  systemctl reboot ;;
+    "$logout")   loginctl terminate-session "$XDG_SESSION_ID" ;;
+esac
