@@ -14,12 +14,18 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Leader keys must be set before plugins load.
+-- Keeps your own value if you already set one earlier.
+vim.g.mapleader = vim.g.mapleader or " "
+vim.g.maplocalleader = vim.g.maplocalleader or "\\"
+
 -- Setup lazy.nvim
 require("lazy").setup({
-  git = { timeout = 600 },
   spec = {
     -- import your plugins
     { import = "plugins" },
   },
+  git = { timeout = 600 },
+  rocks = { enabled = false }, -- no luarocks, fixes the health check error
   change_detection = { notify = false },
 })
