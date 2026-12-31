@@ -6,7 +6,7 @@
 [[ $- != *i* ]] && return
 
 alias ls='eza'
-alias ll='eza -lh --icons --git --group-directories-first'
+alias ll='eza -l --icons --git --group-directories-first --no-permissions --no-user'
 alias lt='eza --tree --level=2 --icons --git --git-ignore'
 alias cat='bat --plain'
 alias nv='nvim'

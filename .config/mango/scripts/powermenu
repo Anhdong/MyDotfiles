@@ -19,5 +19,5 @@ case "$chosen" in
     "$suspend")  systemctl suspend ;;
     "$poweroff") systemctl poweroff ;;
     "$restart")  systemctl reboot ;;
-    "$logout")   loginctl terminate-session "$XDG_SESSION_ID" ;;
+    "$logout")   mmsg dispatch quit ;;
 esac

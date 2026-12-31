@@ -1,4 +1,5 @@
 font=SUSE Medium 12
+layer=overlay
 background-color=#1e1e1e99
 text-color=#FFFFFF
 border-size=0

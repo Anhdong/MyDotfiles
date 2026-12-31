@@ -1,0 +1,19 @@
+[icon]
+prepend_dirs = [
+  { name = ".config", text = "", fg = "reset" },
+  { name = ".git", text = "", fg = "reset" },
+  { name = ".github", text = "", fg = "reset" },
+  { name = ".npm", text = "", fg = "reset" },
+  { name = "Desktop", text = "", fg = "reset" },
+  { name = "Development", text = "", fg = "reset" },
+  { name = "Documents", text = "", fg = "reset" },
+  { name = "Downloads", text = "", fg = "reset" },
+  { name = "Movies", text = "", fg = "reset" },
+  { name = "Music", text = "", fg = "reset" },
+  { name = "Pictures", text = "", fg = "reset" },
+  { name = "Public", text = "", fg = "reset" },
+  { name = "Videos", text = "", fg = "reset" },
+]
+prepend_conds = [
+  { if = "dir", text = "", fg = "reset" },
+]
